@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy Policy — SOC2 Evidence &amp; Changelog Compiler (Griff Labs)</title>
+    <meta
+      name="description"
+      content="Privacy Policy for SOC2 Evidence &amp; Changelog Compiler for Jira and Confluence by Griff Labs. Zero external data egress; 100% hosted on Atlassian Forge."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="./index.html">
+          <img src="./icon.svg" alt="" width="28" height="28" />
+          <span>SOC2 Evidence Compiler</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./security.html">Security &amp; Zero-Egress</a></li>
+            <li><a href="./privacy.html" aria-current="page">Privacy Policy</a></li>
+            <li><a href="./terms.html">EULA &amp; Terms</a></li>
+            <li><a href="./support.html">Docs &amp; Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <article class="doc-article">
+        <div class="eyebrow">GDPR &amp; Zero-Egress Compliant</div>
+        <h1>Privacy Policy</h1>
+        <p class="doc-meta">
+          <strong>Effective Date:</strong> December 13, 2026 &middot;
+          <strong>Publisher:</strong> Griff Labs &middot;
+          <strong>App:</strong> SOC2 Evidence &amp; Changelog Compiler (Atlassian Forge)
+        </p>
+
+        <div class="callout">
+          <strong>Core Privacy Guarantee:</strong> SOC2 Evidence &amp; Changelog Compiler operates
+          exclusively within Atlassian's Forge cloud infrastructure with <strong>zero external data
+          egress</strong>. Griff Labs does not operate external application servers, does not
+          receive copies of your Jira or Confluence data, and does not sell or share customer data.
+        </div>
+
+        <h2>1. Data Processed Inside Your Atlassian Instance</h2>
+        <p>
+          When installed on your Atlassian Cloud site, the app accesses only the data authorized by
+          its declared Forge scopes to compile change-control evidence on demand:
+        </p>
+        <ul>
+          <li>
+            <strong>Jira Issues &amp; Changelogs (<code>read:jira-work</code>, <code>read:jira-user</code>):</strong>
+            Issue keys, summaries, issue types, statuses, fix versions, labels, remote PR links,
+            and workflow transition actors (account IDs and display names) used to verify approval
+            trails and Separation of Duties.
+          </li>
+          <li>
+            <strong>Confluence Spaces &amp; Pages (<code>read:space:confluence</code>, <code>write:page:confluence</code>):</strong>
+            Target Confluence space metadata and release-note pages explicitly created when a user
+            clicks <em>Publish to Confluence</em>.
+          </li>
+          <li>
+            <strong>App Configuration &amp; Inbound CI Attestations (<code>storage:app</code>):</strong>
+            Per-project compliance policies, packet summary metadata (packet IDs and SHA-256
+            hashes), encrypted HMAC webhook signing secrets (via Atlassian Forge Secret KVS), and
+            CI test-run metadata posted to your installation's static Forge Web Trigger.
+          </li>
+        </ul>
+
+        <h2>2. Optional Native AI Processing (<code>@forge/llm</code>)</h2>
+        <p>
+          Executive summary polishing is <strong>disabled by default</strong>. When a project
+          administrator explicitly enables <em>Native <code>@forge/llm</code> executive changelog
+          polish</em> in Settings, structured release metrics and ticket titles are processed
+          strictly through Atlassian's native Forge LLMs API within Atlassian's cloud trust
+          boundary. No data leaves Atlassian's infrastructure, and no external AI vendor API keys
+          are used.
+        </p>
+
+        <h2>3. Subprocessors &amp; Third-Party Transfers</h2>
+        <p>
+          Griff Labs uses <strong>zero external subprocessors</strong> for app runtime or data
+          storage. All compute, encrypted secret storage, and app storage are provided solely by
+          <strong>Atlassian Pty Ltd</strong> (Atlassian Forge) under your existing Atlassian Cloud
+          agreement, inheriting your site's configured Atlassian Data Residency region.
+        </p>
+        <p>
+          Billing, tax collection, and subscription entitlement records are managed exclusively by
+          <strong>Atlassian Marketplace (Paid via Atlassian)</strong>. Griff Labs receives only
+          standard Atlassian Marketplace partner transaction reports (organization name, technical
+          contact provided by Atlassian, and license tier).
+        </p>
+
+        <h2>4. Data Retention &amp; Deletion</h2>
+        <ul>
+          <li>
+            <strong>In-App Storage:</strong> Configuration policies, CI attestations (capped to the
+            10 most recent runs per Jira issue), and packet history metadata (capped to the 20 most
+            recent packets per project) remain in Atlassian Forge Key-Value Storage solely while
+            the app is installed.
+          </li>
+          <li>
+            <strong>Automatic Erasure on Uninstall:</strong> Uninstalling the app from your Jira or
+            Confluence site removes the app's access immediately; Atlassian automatically purges
+            Forge app storage in accordance with Atlassian Forge data retention policies.
+          </li>
+          <li>
+            <strong>Exported Files &amp; Confluence Pages:</strong> CSV, HTML, JSON downloads and
+            published Confluence pages are owned and controlled exclusively by your organization.
+          </li>
+        </ul>
+
+        <h2>5. Your Rights (GDPR, CCPA &amp; Enterprise Requests)</h2>
+        <p>
+          Because Griff Labs does not store your Jira or Confluence personal data outside your
+          Atlassian Cloud tenant, data subject access, correction, and erasure requests are
+          fulfilled directly within Jira, Confluence, and Atlassian Administration. For assistance
+          with billing contact records, DPA questions, or privacy inquiries, contact:
+        </p>
+        <ul>
+          <li><strong>Privacy &amp; Data Protection Contact:</strong> Griff Labs — <a href="mailto:marcincowski@gmail.com">marcincowski@gmail.com</a></li>
+          <li><strong>Public Documentation &amp; Issue Portal:</strong> <a href="https://github.com/pedrogriff/soc2-compiler-docs/issues">github.com/pedrogriff/soc2-compiler-docs/issues</a></li>
+        </ul>
+
+        <h2>6. Documentation Website Privacy</h2>
+        <p>
+          This documentation site (<code>pedrogriff.github.io/soc2-compiler-docs</code>) is a
+          static HTML site hosted on GitHub Pages. It sets no cookies, loads no external fonts or
+          analytics trackers, and collects no personal information.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Griff Labs &middot; SOC2 Evidence &amp; Changelog Compiler</span>
+        <div class="footer-links">
+          <a href="./security.html">Security</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">EULA &amp; Terms</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./nav.js" defer></script>
+  </body>
+</html>

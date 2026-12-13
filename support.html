@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Documentation &amp; Support — SOC2 Evidence &amp; Changelog Compiler</title>
+    <meta
+      name="description"
+      content="Setup guide, GitHub Actions HMAC CI attestation workflow, FAQ, and support channels for SOC2 Evidence &amp; Changelog Compiler."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="./index.html">
+          <img src="./icon.svg" alt="" width="28" height="28" />
+          <span>SOC2 Evidence Compiler</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./security.html">Security &amp; Zero-Egress</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">EULA &amp; Terms</a></li>
+            <li><a href="./support.html" aria-current="page">Docs &amp; Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <article class="doc-article">
+        <div class="eyebrow">Self-Serve Documentation &amp; Support</div>
+        <h1>Documentation &amp; Support</h1>
+        <p class="doc-meta">
+          <strong>Publisher:</strong> Griff Labs &middot;
+          <strong>Products:</strong> Jira Cloud &amp; Confluence Cloud
+        </p>
+
+        <h2>1. 2-Minute Quickstart</h2>
+        <ol>
+          <li>Install <strong>SOC2 Evidence &amp; Changelog Compiler</strong> from the Atlassian Marketplace onto your Jira Cloud (and Confluence Cloud) site.</li>
+          <li>Open any Jira Software project and click <strong>SOC2 Evidence &amp; Changelog</strong> in the project navigation bar.</li>
+          <li>Open <strong>Settings &amp; CI</strong> to match your team's workflow approval statuses (for example <code>Approved, Ready for Release, Done</code> or localized status names) and non-production exempt labels (for example <code>docs-only</code>).</li>
+          <li>Select a <strong>Release / Fix Version</strong> or JQL filter and click <strong>Compile Evidence Packet</strong>.</li>
+          <li>Export signed CSV / printable Auditor HTML / JSON, or click <strong>Publish Confluence</strong> to create a formatted release page with control verdicts and canonical SHA-256 stamp.</li>
+        </ol>
+
+        <h2>2. Sending Signed CI Test-Run Attestations (GitHub Actions)</h2>
+        <p>
+          To verify <strong>SOC 2 CC7.2</strong> automated test runs without giving the Forge app
+          any external network egress, push HMAC-SHA256 signed attestations from your CI pipeline
+          to your site's inbound Forge Web Trigger URL:
+        </p>
+        <ol>
+          <li>In Jira &rarr; <strong>Settings &amp; CI</strong>, set a random signing secret (&ge;16 characters; stored encrypted in Forge Secret KVS).</li>
+          <li>Add <code>SOC2_WEBTRIGGER_URL</code> and <code>SOC2_WEBHOOK_SECRET</code> to your GitHub repository secrets.</li>
+          <li>Add the step below after your unit test job finishes:</li>
+        </ol>
+<pre><code>- name: Send signed SOC 2 CI attestation to Jira Forge
+  if: always()
+  env:
+    SOC2_WEBTRIGGER_URL: ${{ secrets.SOC2_WEBTRIGGER_URL }}
+    SOC2_WEBHOOK_SECRET: ${{ secrets.SOC2_WEBHOOK_SECRET }}
+  run: |
+    ISSUE_KEY=$(echo "${{ github.event.pull_request.title }} ${{ github.head_ref }}" | grep -Eo '[A-Z][A-Z0-9_]+-[0-9]+' | head -n 1)
+    [ -z "$ISSUE_KEY" ] &amp;&amp; exit 0
+    TS=$(date +%s)
+    BODY=$(jq -nc \
+      --arg issueKey "$ISSUE_KEY" \
+      --arg repo "${{ github.repository }}" \
+      --arg sha "${{ github.sha }}" \
+      --arg wf "${{ github.workflow }}" \
+      --arg runId "gh-${{ github.run_id }}" \
+      --arg runUrl "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+      --arg conclusion "${{ job.status }}" \
+      --arg executedAt "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      '{issueKey:$issueKey,repository:$repo,commitSha:$sha,workflowName:$wf,runId:$runId,runUrl:$runUrl,conclusion:$conclusion,testsPassed:1,testsFailed:0,executedAt:$executedAt}')
+    SIG="sha256=$(printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$SOC2_WEBHOOK_SECRET" -hex | awk '{print $NF}')"
+    curl -fsS -X POST "$SOC2_WEBTRIGGER_URL" \
+      -H "Content-Type: application/json" \
+      -H "X-Soc2-Timestamp: $TS" \
+      -H "X-Soc2-Signature: $SIG" \
+      -d "$BODY"</code></pre>
+
+        <h2>3. Frequently Asked Questions</h2>
+        <h3>Why does a ticket show an SoD Violation?</h3>
+        <p>
+          SOC 2 CC8.1 and ISO 27001 A.8.32 require independent review before production change
+          release. The app flags <strong>SoD Violation</strong> whenever the Jira assignee is the
+          same user who transitioned the ticket into an approval status, or when a linked Pull
+          Request has no independent reviewer distinct from the PR author.
+        </p>
+
+        <h3>Why does Publish Confluence require a space selection?</h3>
+        <p>
+          The app calls Confluence Cloud REST API v2 using the active user's permissions
+          (<code>asUser()</code>), so only Confluence spaces where your user has page-creation
+          permission appear in the dropdown.
+        </p>
+
+        <h3>How do refunds and subscription changes work?</h3>
+        <p>
+          Subscriptions, seat tiers, upgrades, cancellations, and refunds are managed directly
+          through <strong>Atlassian Marketplace (Paid via Atlassian)</strong>. We honor 30-day
+          no-questions-asked refund requests on Marketplace charges.
+        </p>
+
+        <h2>4. Get Support</h2>
+        <div class="callout callout-info">
+          <strong>Support Channels:</strong>
+          <ul>
+            <li><strong>Issue Tracker &amp; Feature Requests (Fastest):</strong> <a href="https://github.com/pedrogriff/soc2-compiler-docs/issues">github.com/pedrogriff/soc2-compiler-docs/issues</a></li>
+            <li><strong>Email Support &amp; Billing Inquiries:</strong> <a href="mailto:marcincowski@gmail.com">marcincowski@gmail.com</a></li>
+            <li><strong>Target Response Time:</strong> Within 1–2 business days (Mon–Fri, excluding public holidays).</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Griff Labs &middot; SOC2 Evidence &amp; Changelog Compiler</span>
+        <div class="footer-links">
+          <a href="./security.html">Security</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">EULA &amp; Terms</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./nav.js" defer></script>
+  </body>
+</html>

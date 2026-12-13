@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>SOC2 Evidence &amp; Changelog Compiler for Jira &amp; Confluence — Griff Labs</title>
+    <meta
+      name="description"
+      content="Zero-egress native Atlassian Forge app compiling Jira approvals, Separation of Duties checks, linked PRs, and signed CI test runs into tamper-evident SOC 2 &amp; ISO 27001 evidence packets and Confluence release notes."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="./index.html">
+          <img src="./icon.svg" alt="" width="28" height="28" />
+          <span>SOC2 Evidence Compiler</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./index.html" aria-current="page">Overview</a></li>
+            <li><a href="./security.html">Security &amp; Zero-Egress</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">EULA &amp; Terms</a></li>
+            <li><a href="./support.html">Docs &amp; Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="hero">
+        <div class="eyebrow">Runs on Atlassian &middot; Zero External Egress</div>
+        <h1>Auditor-ready SOC 2 &amp; ISO 27001 change-control evidence without leaving Atlassian Cloud</h1>
+        <p class="lead">
+          SOC2 Evidence &amp; Changelog Compiler runs 100% inside Atlassian Forge. It evaluates Jira
+          workflow approvals, Separation of Duties (SoD), linked Pull Requests, and HMAC-SHA256
+          signed CI test runs, then produces SHA-256 stamped evidence packets and formatted
+          Confluence Cloud release notes in one click.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./support.html">Quickstart &amp; CI Setup</a>
+          <a class="btn" href="./security.html">Review Security Architecture</a>
+          <a class="btn" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading">Built for SOC 2 CC8.1, CC7.2 &amp; ISO 27001 A.8.32</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Deterministic Control Verdicts</h3>
+            <p>
+              Automatically checks authorized Jira approval transitions, detects assignee and PR
+              author self-approval (SoD violations), verifies merged PR traceability, and flags
+              missing or failing CI runs.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Tamper-Evident Evidence Packets</h3>
+            <p>
+              Every compiled release packet is canonicalized and hashed with SHA-256, exportable as
+              RFC-4180 formula-safe CSV, standalone printable HTML, signed JSON, or a Confluence
+              Cloud release page.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Zero External Servers</h3>
+            <p>
+              Eligible for the <strong>Runs on Atlassian</strong> program: no external database, no
+              outbound HTTP calls, strict CSP, and optional executive summary polish powered by
+              native <code>@forge/llm</code> inside Atlassian's trust boundary.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Inbound Signed CI Attestations</h3>
+            <p>
+              Accepts GitHub Actions and Bitbucket Pipelines test-run attestations via a static
+              Forge Web Trigger protected with constant-time HMAC-SHA256 verification and 5-minute
+              replay protection.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">How it works inside Jira &amp; Confluence</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Step</th>
+                <th scope="col">Surface</th>
+                <th scope="col">What happens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Configure Policy</strong></td>
+                <td>Jira Project Page &rarr; Settings &amp; CI</td>
+                <td>
+                  Define authorized approval statuses (supports localized workflows), non-production
+                  exempt labels, SoD enforcement, and optional encrypted HMAC secret in Forge KVS.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Compile Scope</strong></td>
+                <td>Jira Project Page &amp; Issue Panel</td>
+                <td>
+                  Select a Jira Fix Version / Release, date range, or JQL filter. The deterministic
+                  engine inspects changelogs, remote links, and KVS CI runs on every ticket.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Export or Publish</strong></td>
+                <td>Confluence Cloud &amp; Auditor Downloads</td>
+                <td>
+                  Publish a formatted Confluence page with status lozenges and a full change-control
+                  matrix, or download CSV / printable HTML / canonical JSON with SHA-256 hash.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Zero Tracking on This Website Too:</strong> This documentation and trust portal
+          uses zero cookies, zero analytics scripts, and zero third-party network requests.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Griff Labs &middot; SOC2 Evidence &amp; Changelog Compiler</span>
+        <div class="footer-links">
+          <a href="./security.html">Security</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">EULA &amp; Terms</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./nav.js" defer></script>
+  </body>
+</html>

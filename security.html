@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Security &amp; Zero-Egress Architecture — SOC2 Evidence &amp; Changelog Compiler</title>
+    <meta
+      name="description"
+      content="Security architecture, Runs on Atlassian zero-egress guarantee, CSP, HMAC-SHA256 verification, and data residency statement for enterprise InfoSec reviews."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="./index.html">
+          <img src="./icon.svg" alt="" width="28" height="28" />
+          <span>SOC2 Evidence Compiler</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./security.html" aria-current="page">Security &amp; Zero-Egress</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">EULA &amp; Terms</a></li>
+            <li><a href="./support.html">Docs &amp; Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <article class="doc-article">
+        <div class="eyebrow">Runs on Atlassian Eligible &middot; InfoSec Trust Sheet</div>
+        <h1>Security &amp; Zero-Egress Architecture</h1>
+        <p class="doc-meta">
+          <strong>App ID:</strong> <code>cdf54158-1284-4475-93bc-cdbd67394920</code> &middot;
+          <strong>Runtime:</strong> Atlassian Forge <code>nodejs22.x</code> &middot;
+          <strong>Last Verified:</strong> December 13, 2026
+        </p>
+
+        <p>
+          Designed specifically to clear enterprise security and procurement reviews without custom
+          DPAs or third-party vendor hosting risks, SOC2 Evidence &amp; Changelog Compiler executes
+          100% inside Atlassian Forge.
+        </p>
+
+        <h2>Security Controls Summary</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Control Area</th>
+                <th scope="col">Implementation</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hosting &amp; Compute</strong></td>
+                <td>100% Atlassian Forge (<code>nodejs22.x</code>). Zero publisher-operated servers.</td>
+                <td><span class="badge badge-pass">Runs on Atlassian</span></td>
+              </tr>
+              <tr>
+                <td><strong>External Data Egress</strong></td>
+                <td>Zero outbound URLs declared in <code>manifest.yml</code>. Static web trigger returns only predefined manifest response codes.</td>
+                <td><span class="badge badge-pass">Zero Egress</span></td>
+              </tr>
+              <tr>
+                <td><strong>Data Residency</strong></td>
+                <td>Inherited automatically from host Jira &amp; Confluence Cloud Atlassian Data Residency pinning.</td>
+                <td><span class="badge badge-pass">Atlassian Native</span></td>
+              </tr>
+              <tr>
+                <td><strong>Content Security Policy</strong></td>
+                <td>Strict Forge default CSP (<code>style-src 'self'</code>, <code>script-src 'self'</code>); zero <code>unsafe-inline</code>, zero external font/script CDNs.</td>
+                <td><span class="badge badge-pass">Strict CSP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Secrets Encryption</strong></td>
+                <td>Inbound CI webhook signing keys stored strictly in encrypted Atlassian Forge Secret KVS (<code>kvs.setSecret</code>).</td>
+                <td><span class="badge badge-pass">Encrypted at Rest</span></td>
+              </tr>
+              <tr>
+                <td><strong>Webhook Authentication</strong></td>
+                <td>Constant-time HMAC-SHA256 verification (<code>crypto.timingSafeEqual</code>) with strict 300-second timestamp replay window and Zod schema validation.</td>
+                <td><span class="badge badge-pass">HMAC-SHA256</span></td>
+              </tr>
+              <tr>
+                <td><strong>Evidence Integrity</strong></td>
+                <td>Deterministic key-sorted canonical JSON serialization hashed with SHA-256; CSV exports neutralize spreadsheet formula injection (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>); Confluence XHTML strictly XML-escaped.</td>
+                <td><span class="badge badge-pass">Tamper-Evident</span></td>
+              </tr>
+              <tr>
+                <td><strong>Optional AI Polish</strong></td>
+                <td>Opt-in per project via Atlassian native <code>@forge/llm</code> (never alters control verdicts or SHA-256 hashes; zero external AI egress).</td>
+                <td><span class="badge badge-info">Opt-In Only</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Declared Least-Privilege Scopes</h2>
+        <ul>
+          <li><code>storage:app</code> — Persist project compliance policy, encrypted webhook secret, packet history, and inbound CI attestations in Forge KVS.</li>
+          <li><code>read:jira-work</code> — Read Jira issues, changelogs, fix versions, and remote PR links strictly on behalf of the active user (<code>asUser()</code>).</li>
+          <li><code>read:jira-user</code> — Resolve implementer and approver identities for Separation-of-Duties verification.</li>
+          <li><code>read:space:confluence</code> — Populate the target Confluence space selector.</li>
+          <li><code>write:page:confluence</code> — Publish release notes and SOC 2 evidence appendices only when explicitly triggered by the user.</li>
+        </ul>
+
+        <h2>Vulnerability Disclosure</h2>
+        <p>
+          To report a security issue privately, email
+          <a href="mailto:marcincowski@gmail.com">marcincowski@gmail.com</a> with subject
+          <code>[SECURITY] SOC2 Evidence Compiler</code>. We acknowledge security reports within 48
+          hours and deploy verified patches through Atlassian Forge's atomic versioned rollout.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Griff Labs &middot; SOC2 Evidence &amp; Changelog Compiler</span>
+        <div class="footer-links">
+          <a href="./security.html">Security</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">EULA &amp; Terms</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./nav.js" defer></script>
+  </body>
+</html>
